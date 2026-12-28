@@ -20,41 +20,38 @@ class BinaryTreePath{
     public:
     TreeNode *root = NULL;
     TreeNode* insert(TreeNode* root, int val) {
+        TreeNode *nn = new TreeNode(val);
 
-    TreeNode* newNode = new TreeNode(val);
+        if(root == NULL){
+            return nn;
+        }
+        
+        queue<TreeNode*> q;
+        q.push(root);
+        
+        while(!q.empty()){
+            TreeNode *temp = q.front(); 
 
-    if(root == NULL) {
-        return newNode;
+            q.pop();
+            if(temp->left == NULL){
+                temp->left = nn;
+                return root;
+            }
+            else{
+                q.push(temp->left);
+            }
+
+            if(temp->right == NULL){
+                temp->right = nn;
+                return root;
+            }
+            else{
+                q.push(temp->right);
+            }
+        }
+        return root;
+       
     }
-
-    queue<TreeNode*> q;
-
-    q.push(root);
-
-    while(!q.empty()) {
-
-        TreeNode* temp = q.front();
-        q.pop();
-
-        if(temp->left == NULL) {
-            temp->left = newNode;
-            return root;
-        }
-        else {
-            q.push(temp->left);
-        }
-
-        if(temp->right == NULL) {
-            temp->right = newNode;
-            return root;
-        }
-        else {
-            q.push(temp->right);
-        }
-    }
-
-    return root;
-}
     void insert1(int  val){
         root = insert(root, val);
     }
